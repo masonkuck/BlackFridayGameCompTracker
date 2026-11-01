@@ -182,6 +182,9 @@
     }
 </div>
 
+@* The time is filled in and kept current by app.js, in this browser's own time zone. *@
+<div class="dash-clock" data-clock aria-label="Current time"></div>
+
 @if (recent.Count > 0)
 {
     @* Items are rendered twice so the scroll loops seamlessly (the track slides by exactly half its width). *@

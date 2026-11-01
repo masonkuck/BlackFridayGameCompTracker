@@ -540,7 +540,27 @@ html[data-sound=blocked] .sound-toggle { color: var(--gold); border-color: var(-
     .ticker-track { animation: none; }
     .ticker-viewport { overflow-x: auto; }
 }
-.dashboard:has(+ .ticker) { padding-bottom: 4.5rem; }
+/* Room at the bottom so the clock (and the ticker under it) never cover the last cards. */
+.dashboard { padding-bottom: 4.5rem; }
+.dashboard:has(~ .ticker) { padding-bottom: 7.5rem; }
+
+/* Current time, bottom right, sitting just above the ticker (or the bottom edge when there's no ticker).
+   The QR card stacks above it. */
+.dash-clock {
+    position: fixed; right: 16px; bottom: 4rem; z-index: 40;
+    padding: .3rem .9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.dash-clock:empty { display: none; }
+body:not(:has(.ticker)) .dash-clock { bottom: 1rem; }
+body:has(.dash-clock) .join-card { bottom: 8rem; }
+body:has(.dash-clock):not(:has(.ticker)) .join-card { bottom: 5rem; }
 
 /* ---------- Blazor error boundary ---------- */
 .blazor-error-boundary {
@@ -578,6 +598,31 @@ html[data-sound=blocked] .sound-toggle { color: var(--gold); border-color: var(-
 
 .report-page { max-width: 8.5in; margin: 0 auto; padding: 1.25rem 16px 3rem; }
 .report-toolbar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+/* Segmented button group (one choice of a few), e.g. the sheets' text weight. */
+.seg { display: inline-flex; }
+.seg-btn {
+    background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border); margin-left: -1px;
+    padding: .5rem .8rem; font: inherit; cursor: pointer; white-space: nowrap;
+}
+.seg-btn:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.seg-btn:last-child { border-radius: 0 6px 6px 0; }
+.seg-btn:hover { color: var(--text); position: relative; border-color: var(--accent); }
+html:not([data-print-weight]) .seg-btn[data-print-weight=normal],
+html[data-print-weight=normal] .seg-btn[data-print-weight=normal],
+html[data-print-weight=bold] .seg-btn[data-print-weight=bold],
+html[data-print-weight=heavy] .seg-btn[data-print-weight=heavy] {
+    background: var(--accent); border-color: var(--accent); color: #fff; position: relative;
+}
+/* Each weight button previews its own weight. */
+.seg-btn[data-print-weight=bold] { -webkit-text-stroke: .025em currentColor; }
+.seg-btn[data-print-weight=heavy] { -webkit-text-stroke: .05em currentColor; }
+
+/* Electrolize has one weight and fake bold is off, so Bold/Heavy thicken the letters with an outline in the
+   text's own color. Set on every element so the outline scales with each one's font size. */
+html[data-print-weight=bold] .sheet, html[data-print-weight=bold] .sheet * { -webkit-text-stroke: .025em currentColor; }
+html[data-print-weight=heavy] .sheet, html[data-print-weight=heavy] .sheet * { -webkit-text-stroke: .05em currentColor; }
+
 .report-picker { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: 1.25rem; }
 .chip-link { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: .15rem .7rem; color: var(--text); font-size: .9rem; }
 .chip-link:hover { border-color: var(--accent); text-decoration: none; }

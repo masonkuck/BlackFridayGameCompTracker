@@ -45,6 +45,34 @@ window.compTracker = {
     });
 })();
 
+// ---- Dashboard clock: hours and minutes with am/pm, e.g. "9:05 PM" ----
+(() => {
+    const format = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', hour12: true });
+    const tick = () => {
+        const now = format.format(new Date());
+        for (const el of document.querySelectorAll('[data-clock]'))
+            if (el.textContent !== now) el.textContent = now;
+    };
+    tick();
+    setInterval(tick, 1000);
+})();
+
+// ---- Stats sheets: Normal / Bold / Heavy text (PrintWeightPicker), remembered per browser ----
+(() => {
+    const storageKey = 'compTracker.printWeight';
+    const weights = ['normal', 'bold', 'heavy'];
+    const render = (w) => { document.documentElement.dataset.printWeight = w; };
+    let weight = 'normal';
+    try { weight = localStorage.getItem(storageKey) ?? 'normal'; } catch { }
+    render(weights.includes(weight) ? weight : 'normal');
+    document.addEventListener('click', (e) => {
+        const w = e.target.closest?.('[data-print-weight]')?.dataset.printWeight;
+        if (!weights.includes(w)) return;
+        try { localStorage.setItem(storageKey, w); } catch { }
+        render(w);
+    });
+})();
+
 // ---- Dashboard sound effects (files in wwwroot/sounds, made by tools/make_sounds.py) ----
 // Browsers block audio until someone clicks or presses a key on the page, so sound is opt-in with the
 // speaker button and the choice is remembered per browser. After a reload any click re-arms it.

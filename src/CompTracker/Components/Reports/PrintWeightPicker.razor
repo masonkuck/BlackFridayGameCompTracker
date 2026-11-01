@@ -1,0 +1,7 @@
+@* Normal / Bold / Heavy text on the printable sheets. app.js puts the choice on <html data-print-weight>
+   (remembered per browser), and CSS highlights the matching button, so nothing here re-renders. *@
+<div class="seg" role="group" aria-label="Text weight">
+    <button type="button" class="seg-btn" data-print-weight="normal" title="Normal text">Normal</button>
+    <button type="button" class="seg-btn" data-print-weight="bold" title="Bolder text, easier to read on paper">Bold</button>
+    <button type="button" class="seg-btn" data-print-weight="heavy" title="Heaviest text">Heavy</button>
+</div>

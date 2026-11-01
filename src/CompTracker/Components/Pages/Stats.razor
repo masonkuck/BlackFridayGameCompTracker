@@ -9,6 +9,7 @@
     <nav class="report-toolbar no-print">
         <a href="/"><Icon Name="arrow-left" /> Dashboard</a>
         <span class="grow"></span>
+        <PrintWeightPicker />
         <button class="btn primary" @onclick="PrintAsync" disabled="@(report is null)"><Icon Name="printer" /> Print everything</button>
     </nav>
 
