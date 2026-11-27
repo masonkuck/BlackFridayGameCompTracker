@@ -1,4 +1,5 @@
 @page "/admin/games/{Id:int}"
+@implements IDisposable
 @inject IDbContextFactory<AppDbContext> DbFactory
 @inject ScoringService Scoring
 @inject ChangeNotifier Notifier
@@ -144,7 +145,19 @@ else if (game is not null)
 
     private bool IsDirty(Row row) => Current(row) != row.Saved;
 
-    protected override Task OnParametersSetAsync() => LoadAsync();
+    protected override async Task OnParametersSetAsync()
+    {
+        await LoadAsync();
+        Notifier.Changed -= OnDataChanged;
+        Notifier.Changed += OnDataChanged;
+    }
+
+    // Another admin (or another tab) saved something: re-rank the table, keeping whatever is typed here.
+    private void OnDataChanged() => _ = InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
 
     private async Task LoadAsync()
     {
@@ -154,9 +167,9 @@ else if (game is not null)
         if (game is null)
             return;
 
-        // Keep anything typed but not saved yet in other rows when the table reloads after a save.
+        // Keep anything typed but not saved yet (and its error) when the table reloads after a save here or elsewhere.
         var pending = rows.Count > 0 && rows[0].GameId == Id
-            ? rows.Where(IsDirty).ToDictionary(r => r.PlayerId)
+            ? rows.Where(r => IsDirty(r) || r.Error is not null).ToDictionary(r => r.PlayerId)
             : [];
 
         var players = await db.Players.AsNoTracking().Where(p => p.IsActive).ToListAsync();
@@ -178,6 +191,7 @@ else if (game is not null)
                     Saved = text,
                     Draft = draft?.Draft ?? text,
                     Time = draft?.Time ?? (s is null ? new TimeParts() : TimeParts.FromMilliseconds(s.Value)),
+                    Error = draft?.Error,
                 };
             })
             .OrderBy(r => r.PlayerName, StringComparer.OrdinalIgnoreCase)
@@ -257,4 +271,6 @@ else if (game is not null)
     }
 
     private static string PlaceClass(int? place) => place is { } p ? ScoreFormat.PlaceClass(p) : "";
+
+    public void Dispose() => Notifier.Changed -= OnDataChanged;
 }
