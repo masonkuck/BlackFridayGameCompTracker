@@ -9,7 +9,7 @@ public class Score
     public int PlayerId { get; set; }
     public Player Player { get; set; } = null!;
 
-    // Milliseconds for TimeLowest games, raw score otherwise.
+    // Milliseconds for time games (TimeLowest, TimeHighest), raw score otherwise.
     public decimal Value { get; set; }
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }

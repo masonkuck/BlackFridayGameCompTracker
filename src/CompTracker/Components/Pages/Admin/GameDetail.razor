@@ -38,7 +38,7 @@ else if (game is not null)
     else
     {
         <p class="muted small">
-            @if (game.ScoringType == ScoringType.TimeLowest)
+            @if (IsTime)
             {
                 <text>
                     Fill in minutes, seconds and milliseconds. Typing <code>:</code> or <code>.</code> jumps to the next box,
@@ -60,7 +60,7 @@ else if (game is not null)
         {
             <table class="table scores">
                 <thead>
-                    <tr><th>Place</th><th>Player</th><th>@(game.ScoringType == ScoringType.TimeLowest ? "Time" : "Score")</th><th>Points</th><th class="actions"></th></tr>
+                    <tr><th>Place</th><th>Player</th><th>@(IsTime ? "Time" : "Score")</th><th>Points</th><th class="actions"></th></tr>
                 </thead>
                 <tbody>
                     @foreach (var row in rows)
@@ -127,11 +127,11 @@ else if (game is not null)
         public Standing? Standing { get; init; }
         public string Saved { get; init; } = "";
         public string Draft { get; set; } = "";              // score games
-        public TimeParts Time { get; set; } = new();         // speedrun games
+        public TimeParts Time { get; set; } = new();         // time games
         public string? Error { get; set; }
     }
 
-    private bool IsTime => game?.ScoringType == ScoringType.TimeLowest;
+    private bool IsTime => game?.ScoringType.IsTime() == true;
 
     // What the row would save as, formatted like the saved value ("" = empty, null = not a valid time yet).
     private string? Current(Row row)

@@ -47,6 +47,16 @@ public class ScoringServiceTests
     }
 
     [Fact]
+    public void Rank_LongestTime_LongestWins()
+    {
+        Player a = P(1, "A"), b = P(2, "B"), c = P(3, "C");
+        var standings = ScoringService.Rank(ScoringType.TimeHighest, [S(a, 90_000), S(b, 60_000), S(c, 120_000)], DefaultTable);
+
+        Assert.Equal(["C", "A", "B"], standings.Select(s => s.PlayerName));
+        Assert.Equal([10, 9, 8], standings.Select(s => s.Points));
+    }
+
+    [Fact]
     public void Rank_HighScore_HighestWins()
     {
         Player a = P(1, "A"), b = P(2, "B");

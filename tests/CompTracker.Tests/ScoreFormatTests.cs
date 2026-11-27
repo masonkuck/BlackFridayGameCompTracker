@@ -49,6 +49,15 @@ public class ScoreFormatTests
         Assert.Equal(text, ScoreFormat.Format(ScoringType.TimeLowest, value));
     }
 
+    [Fact]
+    public void LongestTime_IsEnteredAndShownAsATime()
+    {
+        Assert.True(ScoreFormat.TryParse(ScoringType.TimeHighest, "12:34.500", out var value));
+        Assert.Equal(754_500m, value);
+        Assert.Equal("12:34.500", ScoreFormat.Format(ScoringType.TimeHighest, value));
+        Assert.Equal("m:ss.fff", ScoreFormat.Placeholder(ScoringType.TimeHighest));
+    }
+
     [Theory]
     [InlineData("12345", 12345)]
     [InlineData("12,345", 12345)]

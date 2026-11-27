@@ -8,16 +8,16 @@ namespace CompTracker.Services;
 public static class ScoreFormat
 {
     public static string Placeholder(ScoringType type) =>
-        type == ScoringType.TimeLowest ? "m:ss.fff" : "score";
+        type.IsTime() ? "m:ss.fff" : "score";
 
     public static bool TryParse(ScoringType type, string? input, out decimal value) =>
-        type == ScoringType.TimeLowest
+        type.IsTime()
             ? TryParseTime(input, out value)
             : TryParseNumber(input, out value);
 
     public static string Format(ScoringType type, decimal value) => type switch
     {
-        ScoringType.TimeLowest => FormatTime(value),
+        ScoringType.TimeLowest or ScoringType.TimeHighest => FormatTime(value),
         ScoringType.Bracket or ScoringType.BracketSingle => Ordinal((int)value),   // a bracket "score" is the finishing place
         _ => FormatNumber(value),
     };
@@ -25,7 +25,7 @@ public static class ScoreFormat
     // A difference between two results, e.g. "0.4s" or "1:02.5" for times, "1,250" for scores.
     public static string FormatGap(ScoringType type, decimal gap)
     {
-        if (type != ScoringType.TimeLowest)
+        if (!type.IsTime())
             return FormatNumber(gap);
         return gap < 60_000
             ? (gap / 1000m).ToString("0.###", CultureInfo.InvariantCulture) + "s"

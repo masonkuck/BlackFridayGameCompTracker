@@ -18,6 +18,7 @@
     --speedrun: #38bdf8;
     --high: #34d399;
     --low: #f472b6;
+    --longest: #a3e635;
     --bracket: #fb923c;
     --radius: 10px;
 }
@@ -265,6 +266,7 @@ textarea.input { resize: vertical; }
     border: 1px solid currentColor;
 }
 .badge.TimeLowest { color: var(--speedrun); }
+.badge.TimeHighest { color: var(--longest); }
 .badge.ScoreHighest { color: var(--high); }
 .badge.ScoreLowest { color: var(--low); }
 .badge.Bracket, .badge.BracketSingle { color: var(--bracket); }

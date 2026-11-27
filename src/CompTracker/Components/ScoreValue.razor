@@ -1,4 +1,4 @@
-@* A displayed score with its type icon in front: a clock for speedrun times, a star for point scores,
+@* A displayed score with its type icon in front: a clock for times, a star for point scores,
    a bracket for bracket finishes. *@
 
 <span class="score-value @Class"><Icon Name="@IconName(Type)" Class="score-icon" />@ScoreFormat.Format(Type, Value)</span>
@@ -10,7 +10,7 @@
 
     public static string IconName(ScoringType type) => type switch
     {
-        ScoringType.TimeLowest => "clock",
+        ScoringType.TimeLowest or ScoringType.TimeHighest => "clock",
         ScoringType.Bracket or ScoringType.BracketSingle => "tree-structure",
         _ => "star",
     };

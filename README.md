@@ -57,7 +57,7 @@ Anyone with the link can view the dashboard. Admin pages are protected only by t
 ## Scoring rules
 
 - Each player has one score per game. Saving again overwrites it.
-- Speedruns and low-score games rank ascending, high-score games rank descending.
+- Speedruns (fastest time) and low-score games rank ascending; high-score and **longest time** games (survival, endurance) rank descending. Both time types use the same hr/min/sec/ms boxes.
 - Ties share a place, and the next place is skipped (1, 2, 2, 4).
 - Points come from the points table. Places past the end of the list get the last value, with a minimum of 1.
 - The leaderboard sums points over active games. A tie on points is broken by the number of 1st places.
